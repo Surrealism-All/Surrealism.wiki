@@ -1,6 +1,6 @@
-## QuickStart
+# QuickStart
 
-### add dependencies
+## add dependencies
 
 ```toml
 [dependencies]
@@ -11,7 +11,7 @@ serde = { version = "1.0.162", features = ["derive"] }
 
 ```
 
-### add configuration
+## add configuration
 
 配置：
 
@@ -54,7 +54,7 @@ The configuration file address can be set to：
 - ./configs/Surrealism.toml
 - ./templates/Surrealism.toml
 
-#### Surrealism.json(JSON)
+### Surrealism.json(JSON)
 
 ```json
 {
@@ -69,7 +69,7 @@ The configuration file address can be set to：
 }
 ```
 
-#### Surrealism.toml(TOML)
+### Surrealism.toml(TOML)
 
 ```toml
 [default]
@@ -83,7 +83,7 @@ path = "E:/Rust/surreal"
 logLevel="info"
 ```
 
-### main.rs
+## main.rs
 
 ```rust
 use surrealism::{InitServiceImpl, SurrealRes};
@@ -98,7 +98,7 @@ async fn main() -> SurrealRes<()> {
 
 ```
 
-### terminal res
+## terminal res
 
 ```bash
    ▄▄▄▄                                                      ▄▄▄▄         ██
@@ -126,7 +126,7 @@ async fn main() -> SurrealRes<()> {
 2023-05-28T08:41:12.609Z INFO  [surrealism::creator::services::init_service] Connection Initialization over , Pay attention to checking the connection detection information above(初始化连接检测结束,注意查看上方连接检测信息)
 ```
 
-## Add your Logo！
+# Add your Logo！
 
 我们可以在根目录中添加banner.txt来添加自己的Logo
 
@@ -134,7 +134,7 @@ We can add banner.txt to the root directory to add our own logo
 
 <img src="https://routerboot.oss-cn-shanghai.aliyuncs.com/surrealism/image-20230528171345821.svg" />
 
-### banner.txt
+## banner.txt
 
 ```
              ,        ,
