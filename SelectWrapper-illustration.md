@@ -40,13 +40,13 @@ use surrealism::{Wrapper, SelectWrapper};
 ### main.rs
 
 ```rust
-use surrealism::{InitServiceImpl, SurrealRes, UseWrapper, Wrapper, SelectWrapper};
+use surrealism::{DefaultInitServiceImpl, SurrealRes, UseWrapper, Wrapper, SelectWrapper};
 
 #[tokio::main]
 async fn main() -> SurrealRes<()> {
     ///初始化连接
     ///init connection
-    let db = InitServiceImpl::new().init().unwrap();
+    let db = DefaultInitServiceImpl::new().init().unwrap();
     ///创建UseWrapper
     /// new UseWrapper
     let mut use_wrapper = UseWrapper::new();
@@ -55,7 +55,7 @@ async fn main() -> SurrealRes<()> {
     use_wrapper.use_ns("test").use_db("test");
     /// 提交语句
     /// commit statement
-    let res_use = db.use_commit(use_wrapper).await;
+    let res_use = db.use_commit(&mut use_wrapper).await;
     dbg!(res_use);
     /// 最简单的查询也是最复杂的查询,需要自己手写SQL语句
     /// 用于构建一些SelectWrapper目前做不到的查询
@@ -67,7 +67,7 @@ async fn main() -> SurrealRes<()> {
     select_wrapper.select("SELECT * FROM user");
     /// 提交语句
     /// commit statement
-    let create_res = db.commit(select_wrapper).await;
+    let create_res = db.commit(&mut select_wrapper).await;
     dbg!(create_res.unwrap());
     Ok(())
 }
@@ -169,14 +169,14 @@ async fn main() -> SurrealRes<()> {
 ### main.rs
 
 ```rust
-use surrealism::{InitServiceImpl, SurrealRes, UseWrapper, Wrapper, SelectWrapper, Field, Criteria};
+use surrealism::{DefaultInitServiceImpl, SurrealRes, UseWrapper, Wrapper, SelectWrapper, Field, Criteria};
 
 
 #[tokio::main]
 async fn main() -> SurrealRes<()> {
     ///初始化连接
     ///init connection
-    let db = InitServiceImpl::new().init().unwrap();
+    let db = DefaultInitServiceImpl::new().init().unwrap();
     ///创建UseWrapper
     /// new UseWrapper
     let mut use_wrapper = UseWrapper::new();
@@ -185,7 +185,7 @@ async fn main() -> SurrealRes<()> {
     use_wrapper.use_ns("test").use_db("test");
     /// 提交语句
     /// commit statement
-    let res_use = db.use_commit(use_wrapper).await;
+    let res_use = db.use_commit(&mut use_wrapper).await;
     dbg!(res_use);
     ///准备查询条件
     /// prepare select conditions
@@ -205,7 +205,7 @@ async fn main() -> SurrealRes<()> {
 
     /// 提交语句
     /// commit statement
-    let create_res = db.commit(select_wrapper).await;
+    let create_res = db.commit(&mut select_wrapper).await;
     dbg!(create_res.unwrap());
     Ok(())
 }
