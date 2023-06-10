@@ -4,11 +4,8 @@
 
 ```toml
 [dependencies]
-surrealism = {path="../../surrealism"}
+surrealism = "0.1.0"
 tokio = { version = "1.28.0", features = ["macros", "rt-multi-thread"] }
-surrealdb = "1.0.0-beta.9"
-serde = { version = "1.0.162", features = ["derive"] }
-
 ```
 
 ## add configuration
