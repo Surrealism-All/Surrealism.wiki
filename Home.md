@@ -1,12 +1,13 @@
 # Surrealism Home
 
 - author：syf20020816@outlook.com
-- docName：Surrealism Home
+- docName：Surrealism README
 - createDate：20230506
-- updateDate：20230610
-- version：0.0.1
-- surrealdbVersion：1.0.0-beta.9+20230402.5eafebd
+- updateDate：20230617
+- version：0.1.1
+- des-tag：test
 - email：syf20020816@outlook.com
+
 
 **Welcome to the Surrealism wiki!**
 
