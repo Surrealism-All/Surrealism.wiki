@@ -4,17 +4,18 @@
 
 ```toml
 [dependencies]
-surrealism = "0.1.0"
+surrealism = "0.1.1"
 tokio = { version = "1.28.0", features = ["macros", "rt-multi-thread"] }
 ```
 
 ## add configuration
-
 配置：
-
 - surreal:单机本地连接Single还是分布式连接Multi
+- auth:连接鉴权方式(Root,NS,DB)
 - username:用户名
 - password:密码
+- ns:命名空间名称
+- db:数据库名称  
 - url:连接地址
 - port:连接端口
 - mode:连接模式（Memory:表示内存,File:表示存到文件中）
@@ -24,19 +25,20 @@ tokio = { version = "1.28.0", features = ["macros", "rt-multi-thread"] }
 可采用JSON或TOML两种配置文件方式
 
 设置配置文件地址可以是：
-
 - ./Surrealism.toml
 - ./configs/Surrealism.toml
 - ./templates/Surrealism.toml
 
 <hr>
 
-
 configuration：
 
 - surreal:Single machine local connection or distributed connection Multi
+- auth:connection authentication method(Root,NS,DB)
 - username:your username
 - password:your password
+- ns:namespace
+- db:database
 - url:connection url
 - port:connection port
 - mode:connection mode（Memory:Instructions for storing in memory,File:Instructions stored in files）
@@ -51,13 +53,19 @@ The configuration file address can be set to：
 - ./configs/Surrealism.toml
 - ./templates/Surrealism.toml
 
-### Surrealism.json(JSON)
+> ❗note：当前SurrealDB仍处于开发阶段，对应连接鉴权方式：NS和DB并为支持，所以使用Surrealism进行配置时请以Root方式进行鉴权连接，不要设置ns和db！
+>
+> ❗note：Currently, SurrealDB is still in the development stage, and the corresponding connection authentication methods are supported: NS and DB. Therefore, when using Surrealsm for configuration, please use Root mode for authentication connections and do not set ns and db!
 
+### Surrealism.json(JSON)
 ```json
 {
   "surreal": "Single",
+  "auth": "Root",
   "username": "root",
   "password": "syf20020816",
+  "ns": "",
+  "db": "",
   "url": "127.0.0.1",
   "port": "10086",
   "mode": "Memory",
@@ -65,14 +73,15 @@ The configuration file address can be set to：
   "logLevel": "info"
 }
 ```
-
 ### Surrealism.toml(TOML)
-
 ```toml
 [default]
 surreal = "Single"
+auth = "Root"
 username = "root"
 password = "syf20020816"
+ns = ""
+db = ""
 url = "127.0.0.1"
 port = "10086"
 mode = "Memory"
@@ -89,7 +98,7 @@ use surrealism::{DefaultInitServiceImpl, SurrealRes};
 async fn main() -> SurrealRes<()> {
     ///初始化连接
     ///init connection
-     let db = DefaultInitServiceImpl::new().init().unwrap();
+    let db = DefaultInitServiceImpl::new().init().unwrap();
     Ok(())
 }
 
@@ -106,9 +115,9 @@ async fn main() -> SurrealRes<()> {
  █▄▄▄▄▄█▀  ██▄▄▄███   ██        ██       ▀██▄▄▄▄█  ██▄▄▄███    ██▄▄▄   ▄▄▄██▄▄▄  █▄▄▄▄▄██  ██ ██ ██
   ▀▀▀▀▀     ▀▀▀▀ ▀▀   ▀▀        ▀▀         ▀▀▀▀▀    ▀▀▀▀ ▀▀     ▀▀▀▀   ▀▀▀▀▀▀▀▀   ▀▀▀▀▀▀   ▀▀ ▀▀ ▀▀
 
-2023-05-28T08:41:12.568Z INFO  [surrealism::creator::services::init_service] Configuration Initialization over(配置初始化完成)
-2023-05-28T08:41:12.568Z INFO  [surrealism::creator::services::init_service] Connection Initialization start(初始化连接检测开始)
-2023-05-28T08:41:12.579Z INFO  [surrealism::creator::services::init_service] Version {
+2023-06-09T13:27:51.921Z INFO  [surrealism::config::core::init::default_init_service_impl] Configuration Initialization over(配置初始化完成)
+2023-06-09T13:27:51.921Z INFO  [surrealism::config::core::init::default_init_service_impl] Connection Initialization start(初始化连接检测开始)
+2023-06-09T13:27:51.993Z INFO  [surrealism::config::core::init::default_init_service_impl] Version {
     router: Ok(
         Router {
             conn: PhantomData<surrealdb::api::engine::remote::ws::Client>,
@@ -120,7 +129,8 @@ async fn main() -> SurrealRes<()> {
         },
     ),
 }
-2023-05-28T08:41:12.609Z INFO  [surrealism::creator::services::init_service] Connection Initialization over , Pay attention to checking the connection detection information above(初始化连接检测结束,注意查看上方连接检测信息)
+2023-06-09T13:27:51.994Z INFO  [surrealism::config::core::init::default_init_service_impl] Connection Initialization over , Pay attention to checking the connection detection information above(初始化连接检测结束,注意查看上方连接检测
+信息)
 ```
 
 # Add your Logo！
@@ -129,7 +139,7 @@ async fn main() -> SurrealRes<()> {
 
 We can add banner.txt to the root directory to add our own logo
 
-<img src="https://routerboot.oss-cn-shanghai.aliyuncs.com/surrealism/image-20230528171345821.svg" />
+<img src="./README/imgs/image-20230528171345821.svg" />
 
 ## banner.txt
 
