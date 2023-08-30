@@ -3,8 +3,8 @@
 - author：syf20020816@outlook.com
 - docName：Surrealism README
 - createDate：20230506
-- updateDate：20230617
-- version：0.1.1
+- updateDate：20230830
+- version：0.2.0
 - des-tag：test
 - email：syf20020816@outlook.com
 
@@ -26,8 +26,11 @@
 if you do not learn SurrealDB , please read SurrealDB docs
 
 https://surrealdb.com/docs
+## Surrealism document V0.2.0
 
-## Surrealism document learning order
+https://github.com/syf20020816/Surrealism/wiki/V0.2.0
+
+## Surrealism document learning order (V0.0.1~V0.1.1)
 
 | order | docName                    | address                                                      |
 | ----- | -------------------------- | ------------------------------------------------------------ |
